@@ -9,7 +9,7 @@ authors = [{name = "Jan Berges"}]
 description = "No fretting about pretty Python"
 readme = "README.md"
 license = {file = "LICENSE"}
-urls = {Homepage = "https://github.com/janberges/frettipy"}
+urls = {Homepage = "https://codeberg.org/janberges/frettipy"}
 classifiers = [
     "License :: OSI Approved :: Zero-Clause BSD (0BSD)",
     "Programming Language :: Python",

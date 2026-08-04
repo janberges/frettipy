@@ -49,5 +49,5 @@ From conda-forge:
 
 Or from the repository:
 
-    git clone https://github.com/janberges/frettipy
+    git clone https://codeberg.org/janberges/frettipy
     python3 -m pip install -e frettipy
