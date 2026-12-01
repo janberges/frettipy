@@ -68,11 +68,9 @@ def main():
                 if document.endswith('.py') or document.endswith('.Rmd'):
                     script = os.path.join(path, document)
 
-                    print('\033[0;32mPrettifying file %s\033[0m' % script)
-
-                    prettifile(script, modify)
+                    prettifile(script, modify, status=True)
     else:
-        prettifile(filename, modify)
+        prettifile(filename, modify, status=False)
 
 def prettify(code):
     # functions to isolate groups and put them back:
@@ -297,7 +295,7 @@ def prettify(code):
 
     return code
 
-def prettifile(filename, modify=True):
+def prettifile(filename, modify=True, status=False):
     # read file:
 
     with open(filename) as codefile:
@@ -310,6 +308,9 @@ def prettifile(filename, modify=True):
     # write file:
 
     if code != orig:
+        if status:
+            print('\033[0;32mPrettifying file %s\033[0m' % filename)
+
         if modify:
             with open(filename, 'w') as codefile:
                 codefile.write(code)
