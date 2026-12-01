@@ -2,7 +2,7 @@
 
 No fretting about pretty Python.
 
-* Prefer single over double quotation mark
+* Consistent quotation marks
 * Do not omit zero before or after decimal point
 * Spaces around binary operator
 * No space after unary operator

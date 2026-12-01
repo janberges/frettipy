@@ -3,7 +3,7 @@
 w=80
 h=36
 
-nobr={"end" : ""}
+nobr={'end' : ''}
 
 
 for  i  in range(h)[:: -1] :

@@ -102,8 +102,18 @@ def prettify(code):
 
     # isolate strings:
 
-    code = re.sub(r'(\'\'\'|""")(|[\w\W]*?[^\\])\1|(\'|")(|(.|\\\n)*?[^\\])\3',
-        replace, code)
+    code, N = re.subn(r'(\'\'\'|""")(|[\w\W]*?[^\\])\1'
+        r'|(\'|")(|(.|\\\n)*?[^\\])\3', replace, code)
+
+    counts = {"'": 0, '"': 0, "'''": 0, '"""': 0}
+
+    for group in groups[-N:]:
+        for q in counts:
+            if group.startswith(q):
+                counts[q] += 1
+
+    counts["'"] -= counts["'''"]
+    counts['"'] -= counts['"""']
 
     # isolate comments:
 
@@ -166,8 +176,13 @@ def prettify(code):
 
     for n in range(len(groups)):
         if re.match(r'[\'"#]|np\.array', groups[n]):
-            # PREFER SINGLE OVER DOUBLE QUOTATION MARK:
-            groups[n] = re.sub(r'^"([^"\']*)"$', r"'\1'", groups[n])
+            # CONSISTENT QUOTATION MARKS:
+            for l in 1, 3:
+                q, Q = sorted(["'" * l, '"' * l], key=counts.get)
+                if groups[n].startswith(q):
+                    if not re.search(r'(^|[^\\])(%s|%s)' % (q, Q),
+                            groups[n][l:-l]):
+                        groups[n] = Q + groups[n][l:-l] + Q
             continue
 
         # isolate exponential numbers:
